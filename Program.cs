@@ -2,10 +2,10 @@
 using dotenv.net;
 using Microsoft.Extensions.Hosting;
 
-DotEnv.Load();
+DotEnv.Load(new DotEnvOptions(probeForEnv: true));
 
 string provider = "openai";
-string model = "gpt-4.1-mini";
+string model = "gpt-5-mini";
 
 for (int i = 0; i < args.Length; i++)
 {
