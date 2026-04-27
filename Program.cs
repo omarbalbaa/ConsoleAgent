@@ -4,8 +4,8 @@ using Microsoft.Extensions.Hosting;
 
 DotEnv.Load(new DotEnvOptions(probeForEnv: true));
 
-string provider = "openai";
-string model = "gpt-5-mini";
+string provider = "gemini";
+string model = "gemini-2.5-flash-lite";
 
 for (int i = 0; i < args.Length; i++)
 {

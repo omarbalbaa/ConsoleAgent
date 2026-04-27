@@ -1,3 +1,4 @@
+using GeminiDotnet.Extensions.AI;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -23,6 +24,12 @@ public static class Startup
                     model,
                     Environment.GetEnvironmentVariable("OPENAI_API_KEY")
                 ).AsIChatClient(),
+
+                "gemini" => new GeminiChatClient(new GeminiDotnet.GeminiClientOptions
+                {
+                    ApiKey = Environment.GetEnvironmentVariable("GEMINI_API_KEY")!,
+                    ModelId = model
+                }),
 
                 _ => throw new ArgumentException($"Unknown provider: {provider}")
             };
