@@ -22,15 +22,22 @@ public static class ChatAgent
         {
             Console.ForegroundColor = ConsoleColor.Green;
             var input = Console.ReadLine();
-            if (string.IsNullOrWhiteSpace(input))
+            if (string.IsNullOrWhiteSpace(input) || input.Equals("exit", StringComparison.OrdinalIgnoreCase))
                 break;
             Console.ResetColor();
 
             history.Add(new ChatMessage(ChatRole.User, input));
 
-            var response = await client.GetResponseAsync(history, chatOptions);
-            Console.WriteLine(response.Text);
-            history.AddRange(response.Messages);
+            try
+            {
+                var response = await client.GetResponseAsync(history, chatOptions);
+                Console.WriteLine(response.Text);
+                history.AddRange(response.Messages);
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("There is no enough quota, please try again later or use another model.");
+            }
         }
     }
 }

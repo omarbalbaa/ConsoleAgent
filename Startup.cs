@@ -1,3 +1,4 @@
+using Anthropic.SDK;
 using GeminiDotnet.Extensions.AI;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
@@ -30,6 +31,8 @@ public static class Startup
                     ApiKey = Environment.GetEnvironmentVariable("GEMINI_API_KEY")!,
                     ModelId = model
                 }),
+
+                "claude" => new AnthropicClient(new APIAuthentication(Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")!)).Messages,
 
                 _ => throw new ArgumentException($"Unknown provider: {provider}")
             };
