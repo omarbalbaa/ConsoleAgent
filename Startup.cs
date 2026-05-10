@@ -1,4 +1,5 @@
 using Anthropic.SDK;
+using ConsoleAgent.Services;
 using GeminiDotnet.Extensions.AI;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
@@ -50,7 +51,14 @@ public static class Startup
         {
             ModelId = model,
             Temperature = 1,
-            MaxOutputTokens = 5000
+            MaxOutputTokens = 5000,
+            Tools = [.. FunctionRegistry.GetTools(sp)]
+        });
+
+        builder.Services.AddSingleton<WeatherService>(_ =>
+        {
+            var weatherKey = Environment.GetEnvironmentVariable("WEATHER_API_KEY")!;
+            return new WeatherService(weatherKey);
         });
     }
 }
